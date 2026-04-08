@@ -218,19 +218,22 @@ export default function HomePage() {
               <p className="mt-3 text-neutral-600">
                 Watch the short video to see how our tips, consultation services, and professional training come together in one clear journey.
               </p>
+              <p className="mt-2 text-sm text-neutral-500">
+                The video is served directly from the site&apos;s public assets so it works the same locally and on Vercel.
+              </p>
             </div>
             <div className="rounded-3xl border border-neutral-200 bg-white p-4 shadow-sm">
               <video
-                className="w-full aspect-[3/4] rounded-2xl object-cover"
+                className="mx-auto w-full max-w-sm aspect-[9/16] rounded-2xl bg-black object-cover"
                 controls
                 playsInline
-                preload="auto"
+                preload="metadata"
                 muted
-                loop
                 autoPlay
+                poster="/new hero image.jpg"
+                aria-label="Nyawili Tips brand video"
               >
-                <source src="/Nyawili Brand video.mp4" type="video/mp4" />
-                <source src="/Nyawili%20Brand%20video.mp4" type="video/mp4" />
+                <source src="/nyawili-brand-video.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>
@@ -272,7 +275,7 @@ export default function HomePage() {
               <div className="absolute -inset-6 rounded-[32px] bg-[var(--brand-yellow)]/40 blur-2xl" />
               <div className="relative overflow-hidden rounded-[32px] border border-neutral-200 bg-white p-6 shadow-sm">
                 <Image
-                  src="/our big idea bulb.png"
+                  src="/our-big-idea-bulb.png"
                   alt="Nyawili Tips big idea"
                   width={520}
                   height={520}

@@ -9,7 +9,12 @@ export const metadata: Metadata = {
   title: "Nyawili Tips Academy",
   description: "Learn skincare from expert estheticians at Nyawili Tips Academy",
   icons: {
-    icon: "/our big idea bulb.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.png", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/favicon.png",
   },
 };
 
