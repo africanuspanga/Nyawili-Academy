@@ -113,6 +113,7 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    // Skip Next internals and any direct request for a static asset in /public.
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.[^/]+$).*)',
   ],
 }
