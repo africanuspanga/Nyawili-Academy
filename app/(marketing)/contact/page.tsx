@@ -129,6 +129,22 @@ export default function ContactPage() {
               </div>
             </div>
 
+            <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+              <div className="font-semibold">Careers</div>
+              <p className="mt-2 text-sm text-neutral-600">
+                Official{" "}
+                <a
+                  href="https://www.cvchapchap.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-neutral-900 transition"
+                >
+                  skincare jobs
+                </a>{" "}
+                and trainer openings at Nyawili Tips Academy are announced only on this website.
+              </p>
+            </div>
+
             <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm">
               <div className="text-sm font-semibold">Our space</div>
               <p className="mt-2 text-sm text-neutral-600">

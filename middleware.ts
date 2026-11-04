@@ -111,9 +111,23 @@ export async function middleware(request: NextRequest) {
   return supabaseResponse
 }
 
+// Only routes that depend on the session. Running this on every request (home,
+// blog, bots, link prefetches) called Supabase auth each time and was the bulk
+// of the site's function CPU while the public pages are static anyway.
 export const config = {
   matcher: [
-    // Skip Next internals and any direct request for a static asset in /public.
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.[^/]+$).*)',
+    '/admin/:path*',
+    '/academy-interest/:path*',
+    '/analytics/:path*',
+    '/enrollments/:path*',
+    '/leads/:path*',
+    '/users/:path*',
+    '/learn/:path*',
+    '/courses/:path*',
+    '/teach/:path*',
+    '/academy/courses/:path*',
+    '/login',
+    '/register',
+    '/api/:path*',
   ],
 }

@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { blogPosts } from "@/lib/blog";
 
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 const normalizeSlug = (value: string) =>
@@ -27,8 +28,15 @@ const findPost = (rawSlug: string) => {
   });
 };
 
-export function generateMetadata({ params }: Props): Metadata {
-  const post = findPost(params.slug);
+// Posts live in lib/blog.ts, so every one can be built once at deploy time
+// instead of being rendered by a function on each visit.
+export function generateStaticParams() {
+  return blogPosts.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = findPost(slug);
   if (!post) {
     return {
       title: "Blog  -  Nyawili Tips",
@@ -41,20 +49,11 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function BlogPostPage({ params }: Props) {
-  const post = findPost(params.slug);
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+  const post = findPost(slug);
 
-  if (!post) {
-    return (
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 py-20">
-        <h1 className="text-3xl font-semibold">Post not found</h1>
-        <p className="mt-3 text-neutral-600">The blog post you are looking for does not exist.</p>
-        <Link href="/blog" className="mt-6 inline-flex text-sm font-semibold text-neutral-900 hover:underline">
-          Back to Blog
-        </Link>
-      </div>
-    );
-  }
+  if (!post) notFound();
 
   const cleanText = (value: string) => {
     return value
